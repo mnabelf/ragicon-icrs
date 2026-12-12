@@ -10,7 +10,7 @@ jobs:
     steps:
       - name: Tarik kode terbaru dan rebuild container
         run: |
-          cd ~/apps/icrs-web
+          cd ~/apps/ragicon-icrs
           git pull origin main
           docker compose up -d --build
           docker image prune -f
