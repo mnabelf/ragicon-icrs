@@ -8,10 +8,9 @@ jobs:
   deploy:
     runs-on: self-hosted
     steps:
-      - name: Checkout kode terbaru
-        uses: actions/checkout@v4
-
-      - name: Build ulang dan jalankan container
+      - name: Tarik kode terbaru dan rebuild container
         run: |
+          cd ~/apps/icrs-web
+          git pull origin main
           docker compose up -d --build
           docker image prune -f
