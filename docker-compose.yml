@@ -36,6 +36,20 @@ services:
       - ${HOME}/apps/icrs-secrets/.env
     networks:
       - icrs-net
+  
+  postgres:
+    image: postgres:16-alpine
+    container_name: icrs-postgres
+    restart: unless-stopped
+    env_file:
+      - ${HOME}/apps/icrs-secrets/.env
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - icrs-net
+
+volumes:
+  postgres_data:
 
 networks:
   icrs-net:
