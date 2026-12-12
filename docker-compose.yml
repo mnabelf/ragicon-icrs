@@ -1,0 +1,41 @@
+services:
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: icrs-cloudflared
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    env_file:
+      - ${HOME}/apps/icrs-secrets/.env
+    networks:
+      - icrs-net
+
+  caddy:
+    image: caddy:alpine
+    container_name: icrs-caddy
+    restart: unless-stopped
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+    depends_on:
+      - frontend
+      - backend
+    networks:
+      - icrs-net
+
+  frontend:
+    build: ./frontend
+    container_name: icrs-frontend
+    restart: unless-stopped
+    networks:
+      - icrs-net
+
+  backend:
+    build: .
+    container_name: icrs-backend
+    restart: unless-stopped
+    env_file:
+      - ${HOME}/apps/icrs-secrets/.env
+    networks:
+      - icrs-net
+
+networks:
+  icrs-net:

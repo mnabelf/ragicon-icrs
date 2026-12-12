@@ -1,0 +1,15 @@
+streamlit==1.63.0
+langchain==1.4.0
+langchain-openai==1.6.2
+langchain-google-genai==4.4.0
+langchain-mcp-adapters==0.3.2
+langchain-text-splitters==1.1.2
+langfuse==4.15.2
+mcp==1.30.0
+pymilvus==3.0.2
+sentence-transformers==6.0.1
+transformers==5.17.0
+pypdf==6.18.1
+python-dotenv==1.2.3
+python-telegram-bot==22.8
+requests==2.34.2

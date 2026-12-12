@@ -1,0 +1,17 @@
+name: Deploy ICRS Web
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout kode terbaru
+        uses: actions/checkout@v4
+
+      - name: Build ulang dan jalankan container
+        run: |
+          docker compose up -d --build
+          docker image prune -f
