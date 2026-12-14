@@ -17,7 +17,7 @@ SUMBER = {
 }
 
 
-def skor_sumber(pertanyaan, timeout=15):
+def skor_sumber(pertanyaan, timeout=30):
     """Satu panggilan Jev, tiga pertanyaan skor (satu per sumber). Mengembalikan (skor, info)."""
     key = os.getenv("JEV_API_KEY") or os.getenv("OPENROUTER_API_KEY")
     if not key:

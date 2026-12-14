@@ -49,9 +49,9 @@ def cari_web(query: str, n: int = 6) -> str:
     if not terkait_perusahaan(query):
         query += " PLN ICON Plus"
     payload = {"api_key": key, "query": query, "max_results": n}
-    r = requests.post("https://api.tavily.com/search", timeout=15, json={**payload, "exclude_domains": EXCLUDE_WEB})
+    r = requests.post("https://api.tavily.com/search", timeout=30, json={**payload, "exclude_domains": EXCLUDE_WEB})
     if r.status_code == 400:                              # jaga-jaga bila parameter ditolak
-        r = requests.post("https://api.tavily.com/search", timeout=15, json=payload)
+        r = requests.post("https://api.tavily.com/search", timeout=30, json=payload)
     r.raise_for_status()
     hasil = [(x.get("title", ""), x.get("url", ""), x.get("content", "")) for x in r.json().get("results", [])]
     hasil = [h for h in hasil if terkait_perusahaan(" ".join(h)) and not any(d in h[1] for d in EXCLUDE_WEB)]

@@ -25,7 +25,7 @@ except ImportError:
         _V3 = False
 
 SKEMA = [s.strip() for s in os.getenv("NUSANET_SCHEMA", "").split(",") if s.strip()]
-BATAS_MS = int(os.getenv("NUSANET_TIMEOUT_MS", "8000"))
+BATAS_MS = int(os.getenv("NUSANET_TIMEOUT_MS", "90000"))
 MAKS_PER = 100
 _cache: dict = {}
 _kunci = threading.Lock()

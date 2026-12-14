@@ -55,7 +55,7 @@ export function useModeContoh(): boolean {
 
 /* Beberapa bagian dashboard meminta data yang sama saat dimuat bersamaan: permintaan GET yang identik dan sedang berjalan dipakai bersama. */
 const berjalan = new Map<string, Promise<unknown>>();
-function ambil<T>(url: string, init?: RequestInit, batas = 30000): Promise<T> {
+function ambil<T>(url: string, init?: RequestInit, batas = 90000): Promise<T> {
   const get = !init || !init.method || init.method === "GET";
   if (get) {
     const ada = berjalan.get(url);
