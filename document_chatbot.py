@@ -18,7 +18,7 @@ langfuse_handler = CallbackHandler()
 
 
 llm = ChatOpenAI(
-    model="Qwen/Qwen3.8-27B",
+    model="Qwen/Qwen4-35B-A3B",
     openai_api_key=os.environ["QWEN_API_KEY"],
     openai_api_base=os.environ["QWEN_API_BASE"],
     timeout=90,        
